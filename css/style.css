@@ -1,0 +1,149 @@
+:root {
+  --blue: #2a78d6;
+  --grey: #c3c2b7;
+  --line: #dddcd3;
+  --panel: #f7f6f2;
+  --text: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #6f6d67;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  min-height: 860px;
+  display: flex;
+  flex-direction: column;
+  font: 14px/1.4 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background: #ffffff;
+}
+
+/* ---------------------------------------------------------------- the bar at the top */
+.top { display: flex; align-items: center; gap: 28px; padding: 12px 20px; border-bottom: 1px solid var(--line); }
+.intro { flex: 1; }
+h1 { margin: 0; font-size: 26px; line-height: 1.2; }
+.intro p { margin: 2px 0 0; color: var(--text-secondary); }
+.field { display: grid; gap: 4px; font-size: 13px; color: var(--text-secondary); }
+
+button, select {
+  font: inherit;
+  color: var(--text);
+  background: #ffffff;
+  border: 1px solid var(--grey);
+  border-radius: 6px;
+  padding: 5px 12px;
+  cursor: pointer;
+}
+select { padding-right: 6px; }
+#district { min-width: 220px; }
+button:hover:enabled, select:hover { border-color: var(--text-secondary); }
+button:disabled { color: var(--text-muted); background: #efeee8; cursor: not-allowed; }
+button.on { color: #ffffff; background: var(--blue); border-color: var(--blue); }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* Buttons that belong together, such as District | Grid | Tree */
+.buttons { display: inline-flex; }
+.buttons button { border-radius: 0; margin-left: -1px; }
+.buttons button:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
+.buttons button:last-child { border-radius: 0 6px 6px 0; }
+
+/* Two sliders on one track */
+.range { position: relative; width: 260px; height: 22px; }
+.range .track {
+  position: absolute; inset: 9px 0;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--grey) var(--from), var(--blue) var(--from), var(--blue) var(--to), var(--grey) var(--to));
+}
+.range input { position: absolute; inset: 0; width: 100%; margin: 0; background: none; appearance: none; pointer-events: none; }
+.range input::-webkit-slider-thumb {
+  appearance: none; pointer-events: auto; cursor: pointer;
+  width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--blue); background: #ffffff;
+}
+.range input::-moz-range-thumb {
+  pointer-events: auto; cursor: pointer;
+  width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--blue); background: #ffffff;
+}
+
+/* ---------------------------------------------------------------- the panels */
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: 3fr 2fr; gap: 14px; padding: 14px 20px 8px; }
+.column { display: grid; gap: 14px; min-height: 0; min-width: 0; }
+.left { grid-template-rows: minmax(0, 8fr) minmax(0, 5fr); }
+.right { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr); }
+
+.panel {
+  display: flex; flex-direction: column; min-height: 0; min-width: 0;
+  padding: 12px 16px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+}
+h2 { margin: 0; font-size: 18px; line-height: 1.25; }
+.hint { margin: 2px 0 8px; font-size: 13px; color: var(--text-secondary); }
+.view { flex: 1; min-height: 0; position: relative; }
+.view svg { display: block; }
+.error { color: #a12622; }
+
+/* A view that is not built yet */
+.to-build {
+  height: 100%; display: grid; place-content: center; gap: 6px; padding: 8px 24px; text-align: center;
+  border: 1px dashed var(--grey); border-radius: 6px; color: var(--text-secondary);
+}
+.to-build p { margin: 0; }
+.to-build .summary { color: var(--text); }
+
+/* ---------------------------------------------------------------- the map */
+.map-view { display: flex; flex-direction: column; gap: 8px; }
+.map-view .controls { display: flex; align-items: center; gap: 16px; }
+.map-view .controls label { color: var(--text-secondary); }
+.map-view .body { flex: 1; min-height: 0; display: flex; gap: 16px; }
+.map-view .canvas { flex: 1; min-width: 0; }
+.map-view .side { width: 230px; display: flex; flex-direction: column; gap: 18px; }
+.legend { min-height: 158px; }            /* so the buttons below it stay in place */
+.legend h3 { margin: 0 0 6px; font-size: 13px; }
+.legend div { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-secondary); }
+.legend i { width: 26px; height: 14px; border: 1px solid rgb(0 0 0 / 0.15); }
+.legend p { margin: 6px 0 0; font-size: 12px; line-height: 1.35; color: var(--text-muted); }
+.frames { display: grid; gap: 6px; font-size: 13px; color: var(--text-secondary); }
+.frames .buttons button { padding: 5px 0; width: 38px; }
+.moves { display: flex; align-items: center; gap: 24px; }
+.moves button { width: 34px; height: 30px; padding: 0; }
+.arrows { display: grid; gap: 2px; grid-template-areas: ". up ." "left . right" ". down ."; }
+.arrows .up { grid-area: up; }
+.arrows .left { grid-area: left; }
+.arrows .right { grid-area: right; }
+.arrows .down { grid-area: down; }
+.zoom { display: grid; gap: 4px; }
+
+/* ---------------------------------------------------------------- the tooltip */
+.tooltip {
+  position: fixed; z-index: 10; pointer-events: none; max-width: 320px;
+  padding: 8px 10px; font-size: 13px;
+  background: #ffffff; border: 1px solid var(--grey); border-radius: 6px; box-shadow: 0 2px 10px rgb(0 0 0 / 0.15);
+}
+.tooltip table { border-collapse: collapse; }
+.tooltip td { padding: 1px 0; color: var(--text-secondary); }
+.tooltip td:last-child { padding-left: 14px; text-align: right; font-weight: 600; color: var(--text); }
+
+footer { padding: 0 20px 10px; font-size: 12px; color: var(--text-muted); }
+footer a { color: inherit; }
+#loading { grid-column: 1 / -1; margin: 40px auto; color: var(--text-secondary); }
+
+/* ---------------------------------------------------------------- narrow windows: one column that scrolls */
+@media (max-width: 1100px) {
+  body { height: auto; }
+  .top { flex-wrap: wrap; }
+  .intro { flex-basis: 100%; }
+  main { grid-template-columns: minmax(0, 1fr); }
+  .left, .right { grid-template-rows: none; }
+  .panel { height: 380px; }
+  #map { height: 620px; }
+}
+@media (max-width: 700px) {
+  #map { height: auto; }
+  .map-view .controls { flex-wrap: wrap; }
+  .map-view .body { flex-direction: column; }
+  .map-view .canvas { flex: none; height: 290px; }
+}

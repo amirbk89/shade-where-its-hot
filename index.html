@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shade where it's hot: Vienna's street trees and summer heat</title>
+  <meta name="description" content="An interactive page for Vienna's district councils: where summers are hottest, and how many street trees, of which size and kind, give shade there.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/lib/d3.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="intro">
+    <h1>Shade where it's hot</h1>
+    <p>Vienna's street trees and summer heat, district by district. A hot day is one that reaches 30 °C or more.</p>
+  </div>
+  <label class="field">District
+    <select id="district"></select>
+  </label>
+  <div class="field" role="group" aria-label="Planting years">
+    <span>Planting years: <output id="years-text">all</output></span>
+    <div class="range">
+      <div class="track"></div>
+      <input type="range" id="years-from" aria-label="First planting year">
+      <input type="range" id="years-to" aria-label="Last planting year">
+    </div>
+  </div>
+  <button id="reset">Reset</button>
+</header>
+
+<!-- One panel per view. Each view draws into its own <div class="view">. -->
+<main>
+  <p id="loading">Loading the data. If this text stays, start the page with serve.py, as the README explains.</p>
+
+  <div class="column left">
+    <section class="panel" id="map">
+      <h2>Where is it hot, and where are the street trees?</h2>
+      <p class="hint">Click a district to select it.</p>
+      <div class="view"></div>
+    </section>
+    <section class="panel" id="crown-heat">
+      <h2>Crown width and heat, by 1 km square</h2>
+      <p class="hint">Each dot is a square of the map, one kilometre wide. Drag over dots to find their squares on the map.</p>
+      <div class="view"></div>
+    </section>
+  </div>
+
+  <div class="column right">
+    <section class="panel" id="district-comparison">
+      <h2>How does the district compare?</h2>
+      <p class="hint">Each dot is a district. The nine hottest are orange. Click a dot to select its district.</p>
+      <div class="view"></div>
+    </section>
+    <section class="panel" id="tree-diversity">
+      <h2>Does the district rely on a few kinds of tree?</h2>
+      <p class="hint">Rule of thumb against pests: at most 10% of one species, 20% of one genus and 30% of one family.</p>
+      <div class="view"></div>
+    </section>
+    <section class="panel" id="planting">
+      <h2>Have new street trees kept up with new residents?</h2>
+      <p class="hint">Street trees planted since 2011, against the number needed to grow at Vienna's pace.</p>
+      <div class="view"></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  Data: <a href="https://www.data.gv.at/datasets/c91a4635-8b7d-43fe-9b27-d95dec8392a7">City of Vienna</a> (tree register, November 2026),
+  <a href="https://doi.org/10.60669/g0yn-ws14">GeoSphere Austria</a> (hot days),
+  <a href="https://data.statistik.gv.at/web/meta.jsp?dataset=OGDEXT_AEST_GEMTAB_1">Statistik Austria</a> (residents),
+  © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (district boundaries).
+  Information Visualization, TU Wien, winter semester 2026.
+</footer>
+
+</body>
+</html>
